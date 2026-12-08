@@ -60,6 +60,11 @@
   разделение ответственности и направление
   зависимостей.
 
+## Function declaration style
+
+- По умолчанию используй стрелочные функции через `const` для компонентов, хуков, обработчиков и утилит.
+- Используй `function` только при технической необходимости (например, hoisting, overloads или generators). Не меняй несвязанные файлы ради стиля.
+
 ## TypeScript
 
 - Предпочитай TypeScript для нового кода в TypeScript-проекте. Соблюдай существующий tsconfig и не ослабляй проверки типов ради успешной сборки.
@@ -146,3 +151,9 @@
 - OWASP: https://cheatsheetseries.owasp.org/cheatsheets/Web_Frontend_Security_Cheat_Sheet.html
 - Testing Library: https://testing-library.com/docs/guiding-principles/
 - WCAG: https://www.w3.org/TR/WCAG22/
+
+## Micro-frontend contract
+
+- Export the React App as a default export via `src/exposes`. Do not export route objects or implement a second React root for federated apps.
+- Each App owns its `CustomRouter` and `Routes`. React Router must stay local to each build (not in `shared`), while React and React DOM remain shared.
+- Pass the same `history` instance and full `baseURL` in props when connecting a routed micro-frontend. Do not create a second browser history or synchronize two memory routers.

@@ -1,36 +1,24 @@
-import { pluginModuleFederation } from '@module-federation/rsbuild-plugin';
 import packageJson from '../package.json' with { type: 'json' };
 
-export function authFederation() {
-  return pluginModuleFederation({
+const singleton = (requiredVersion: string) => ({
+  singleton: true,
+  strictVersion: true,
+  requiredVersion,
+});
+
+const { react, 'react-dom': reactDom } = packageJson.dependencies;
+
+export const moduleFederation = {
+  options: {
     name: 'auth',
+    filename: 'remoteEntry.js',
+    library: { type: 'var', name: 'auth' },
     exposes: {
-      './Routes': './src/app/routes/all-routes.tsx',
+      './AuthApp': './src/exposes/AuthApp.ts',
     },
     shared: {
-      react: {
-        singleton: true,
-        requiredVersion: packageJson.dependencies.react,
-        strictVersion: true,
-      },
-      'react-dom': {
-        singleton: true,
-        requiredVersion: packageJson.dependencies['react-dom'],
-        strictVersion: true,
-      },
-      'react-router': {
-        singleton: true,
-        requiredVersion: packageJson.dependencies['react-router'],
-        strictVersion: true,
-      },
-      antd: {
-        singleton: true,
-        requiredVersion: packageJson.dependencies.antd,
-        strictVersion: true,
-      },
+      react: singleton(react),
+      'react-dom': singleton(reactDom),
     },
-    shareStrategy: 'loaded-first',
-    manifest: true,
-    dts: false,
-  });
-}
+  },
+};

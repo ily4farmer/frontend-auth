@@ -1,20 +1,8 @@
-import { lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
-
-const App = lazy(() =>
-  import('./app/App').then(module => ({
-    default: module.App,
-  })),
-);
+import { App } from './app/App';
 
 const rootElement = document.getElementById('root');
+if (!rootElement) throw new Error('Не найден элемент #root');
 
-if (!rootElement) {
-  throw new Error('Не найден элемент #root');
-}
-
-createRoot(rootElement).render(
-  <Suspense fallback={'loading...'}>
-    <App />
-  </Suspense>,
-);
+const baseURL = /^\/auth(?:\/|$)/i.test(location.pathname) ? '/auth' : '/';
+createRoot(rootElement).render(<App baseURL={baseURL} />);

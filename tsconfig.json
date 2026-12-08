@@ -8,6 +8,7 @@
     "types": ["@rsbuild/core/types", "node"],
     "useDefineForClassFields": true,
     "moduleDetection": "force",
+    "module": "ESNext",
     "moduleResolution": "bundler",
     "verbatimModuleSyntax": true,
     "resolveJsonModule": true,
@@ -18,5 +19,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["src", "rsbuild.config.ts"]
+  "include": ["src", "config", "tests"]
 }
